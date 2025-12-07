@@ -88,8 +88,8 @@ export const collectToolResult = (
 
       // Handle specific tool types
       if (
-        String(toolName).toLowerCase() === "websearch" ||
-        String(toolName) === "webSearch"
+        String(toolName).toLowerCase() === "websearchtool" ||
+        String(toolName) === "webSearchTool"
       ) {
         // Handle websearch output structure
         if (actualOutput && typeof actualOutput === "object") {

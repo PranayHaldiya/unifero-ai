@@ -41,20 +41,20 @@ export default function HistoryDialog({
 }: Props) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="md:max-w-3xl w-full">
+      <DialogContent className="md:max-w-3xl w-full max-h-[90vh] overflow-hidden flex flex-col">
         <DialogHeader>
           <DialogTitle>History</DialogTitle>
           <DialogDescription>Browse past chats by source.</DialogDescription>
         </DialogHeader>
 
-        <Tabs defaultValue="web">
+        <Tabs defaultValue="web" className="flex-1 overflow-hidden flex flex-col">
           <TabsList>
             <TabsTrigger value="web">Web Search</TabsTrigger>
             <TabsTrigger value="deep">Deep Search</TabsTrigger>
           </TabsList>
 
           <TabsContent value="web">
-            <div className="mt-2">
+            <div className="mt-2 max-h-[60vh] overflow-y-auto">
               {loading ? (
                 <div className="flex items-center justify-center p-4">
                   <Loader2 className="h-4 w-4 animate-spin" />
@@ -112,7 +112,7 @@ export default function HistoryDialog({
           </TabsContent>
 
           <TabsContent value="deep">
-            <div className="mt-2">
+            <div className="mt-2 max-h-[60vh] overflow-y-auto">
               {loading ? (
                 <div className="flex items-center justify-center p-4">
                   <Loader2 className="h-4 w-4 animate-spin" />

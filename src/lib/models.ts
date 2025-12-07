@@ -1,10 +1,10 @@
 export const models = [
   {
-    name: "GPT 4o Mini",
-    value: "gpt-4o-mini",
+    name: "Gemini 2.5 Flash-Preview-09-2025",
+    value: "gemini-2.5-flash-preview-09-2025",
   },
   {
-    name: "GPT 5",
-    value: "gpt-5",
+    name: "Gemini 2.0 Flash",
+    value: "gemini-2.0-flash",
   },
 ];

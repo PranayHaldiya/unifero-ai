@@ -2,11 +2,12 @@ import { tool } from "ai";
 // import Exa from "exa-js";
 import { z } from "zod";
 import { uniferoWebSearch } from "./uniferoSearch";
+import { firecrawlSearchTool } from "./firecrawl";
 
 // const exa = new Exa(process.env.EXA_API_KEY!);
 
 export const webSearchTool = tool({
-  name: "webSearch",
+  name: "webSearchTool",
   description: `PRIMARY TOOL: Real-time web search for current information. This is your main tool - use it frequently and confidently.
 
 🔍 USE THIS TOOL FOR:
@@ -98,3 +99,14 @@ This tool is your superpower - use it liberally to provide the most current, acc
     }
   },
 });
+
+/**
+ * Get search tools based on whether Firecrawl is enabled
+ * @param useFirecrawl - Whether to use Firecrawl advanced search
+ * @returns Tools object with appropriate search tool
+ */
+export function getSearchTools(useFirecrawl: boolean) {
+  return {
+    webSearchTool: useFirecrawl ? firecrawlSearchTool : webSearchTool,
+  };
+}

@@ -29,7 +29,7 @@ We use GitHub to host code, to track issues and feature requests, as well as acc
 
 - Node.js 18+
 - PostgreSQL database
-- OpenAI API key
+- Google Gemini API key
 - **Unifero CLI endpoint** (for web search functionality)
 - Clerk account for authentication
 

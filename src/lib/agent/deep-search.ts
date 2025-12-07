@@ -3,7 +3,7 @@ import {
   createDeepSearchStep,
   updateDeepSearchStepReasoning,
 } from "@/actions/deep-search.actions";
-import { openai } from "@ai-sdk/openai";
+import { google } from "@ai-sdk/google";
 import { generateObject, generateText, tool, UIMessageStreamWriter } from "ai";
 import z from "zod";
 import { DeepSearchStepType } from "@/types/deep-search";
@@ -51,7 +51,7 @@ export function getTools(
       });
 
       const { object } = await generateObject({
-        model: openai("gpt-4o-mini"),
+        model: google("gemini-2.5-flash-preview-09-2025"),
         system: `Decide if query needs deep web search.
 
 NEEDS DEEP SEARCH:
@@ -255,7 +255,7 @@ Default to deep search if unsure.`,
       });
 
       const { object } = await generateObject({
-        model: openai("gpt-4o-mini"),
+        model: google("gemini-2.5-flash-preview-09-2025"),
         prompt: `Question: "${originalQuery}"
 
 Findings:
@@ -321,7 +321,7 @@ Extract 3-5 key insights.`,
       });
 
       const { text } = await generateText({
-        model: openai("gpt-4o-mini"),
+        model: google("gemini-2.5-flash-preview-09-2025"),
         prompt: `Answer: "${originalQuery}"
 
 Insights:

@@ -19,7 +19,7 @@
 
 - 🔍 **Real-time Web Search** - Powered by our custom Unifero CLI tool for comprehensive web scraping
 - 🔬 **Deep Research Mode** - Advanced multi-step research with intelligent query analysis, parallel web searches, and synthesis
-- 🤖 **AI Assistant** - OpenAI integration with intelligent search decision-making
+- 🤖 **AI Assistant** - Google Gemini integration with intelligent search decision-making
 - 💬 **Conversational Interface** - Natural chat experience with context awareness
 - 🔐 **User Authentication** - Secure authentication with Clerk
 - 📊 **Session Management** - Persistent chat history and session tracking
@@ -34,7 +34,7 @@
 
 - Node.js 18+ and npm/yarn/pnpm
 - PostgreSQL database
-- OpenAI API key
+- Google Gemini API key
 - Exa API key
 - Clerk authentication setup
 
@@ -90,8 +90,8 @@ Create a `.env.local` file in the root directory with the following variables:
 DATABASE_URL="postgresql://username:password@localhost:5432/unifero"
 DIRECT_URL="postgresql://username:password@localhost:5432/unifero"
 
-# OpenAI
-OPENAI_API_KEY="sk-..."
+# Google Gemini
+GOOGLE_GENERATIVE_AI_API_KEY="AIza..."
 
 # Unifero Web Search (Custom CLI Tool)
 UNIFERO_WEB_SEARCH_URL="https://your-unifero-cli-endpoint.vercel.app/process"
@@ -123,7 +123,7 @@ NODE_ENV="development"
 - **API Routes**: Next.js API Routes
 - **Database**: PostgreSQL with Prisma ORM
 - **Authentication**: Clerk
-- **AI Integration**: Vercel AI SDK + OpenAI
+- **AI Integration**: Vercel AI SDK + Google Gemini
 - **Search**: Custom Unifero CLI Tool (open source web scraping)
 
 ### Development

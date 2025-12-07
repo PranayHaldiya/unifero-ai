@@ -19,7 +19,7 @@ import {
 import { createResumableStreamContext } from "resumable-stream";
 import { after } from "next/server";
 import { DeepSearchUIMessage } from "@/types/deep-search";
-import { openai } from "@ai-sdk/openai";
+import { google } from "@ai-sdk/google";
 import { getTools } from "@/lib/agent/deep-search";
 import { convertToDeepSearchUIMessages } from "@/lib/convertToUIMessage";
 import { createProgressManager } from "@/lib/agent/progress-manager";
@@ -84,7 +84,7 @@ export async function POST(req: Request) {
         );
 
         const agent = streamText({
-          model: openai("gpt-4o-mini"),
+          model: google("gemini-2.5-flash-preview-09-2025"),
           messages: [
             {
               role: "system",

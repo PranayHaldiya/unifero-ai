@@ -43,6 +43,8 @@ import { usePathname } from "next/navigation";
 import { getRandomSuggestions } from "@/lib/get-suggestions";
 import { LoaderOne } from "../ui/loaders";
 import { ChatSDKError } from "@/lib/errors";
+import { Switch } from "@/components/ui/switch";
+import { Label } from "@/components/ui/label";
 
 const Chat = ({
   sessionId,
@@ -57,8 +59,15 @@ const Chat = ({
   const [model, setModel] = useState<string>(models[0].value);
   const [suggestions, setSuggestions] = useState<string[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(true);
+  const [useFirecrawl, setUseFirecrawl] = useState(false);
+  const useFirecrawlRef = useRef(false); // Add ref to track current value
   const queryClient = useQueryClient();
   const pathname = usePathname();
+
+  // Keep ref in sync with state
+  useEffect(() => {
+    useFirecrawlRef.current = useFirecrawl;
+  }, [useFirecrawl]);
 
   // Ref used to scroll the conversation to the bottom
   const bottomRef = useRef<HTMLDivElement | null>(null);
@@ -100,6 +109,7 @@ const Chat = ({
           prompt: prompt,
           sessionId: sessionId,
           model: model,
+          useFirecrawl: useFirecrawlRef.current, // Use ref instead of state
         };
         return {
           body: requestBody,
@@ -320,6 +330,16 @@ const Chat = ({
                   ))}
                 </PromptInputModelSelectContent>
               </PromptInputModelSelect>
+              <div className="flex items-center gap-2 ml-2">
+                <Switch
+                  id="advanced-search"
+                  checked={useFirecrawl}
+                  onCheckedChange={setUseFirecrawl}
+                />
+                <Label htmlFor="advanced-search" className="text-xs cursor-pointer">
+                  Advanced Search
+                </Label>
+              </div>
             </PromptInputTools>
             <PromptInputSubmit disabled={!input && !status} status={status} />
           </PromptInputToolbar>

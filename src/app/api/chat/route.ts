@@ -3,8 +3,8 @@ import {
   saveMessagesToSession,
 } from "@/actions/chat.actions";
 import { AssistantToolResult, collectToolResult } from "@/lib/helpers";
-import { tools } from "@/lib/tools";
-import { openai } from "@ai-sdk/openai";
+import { getSearchTools } from "@/lib/tools/search";
+import { google } from "@ai-sdk/google";
 import {
   streamText,
   createUIMessageStream,
@@ -22,7 +22,7 @@ type StreamStep = {
 
 export async function POST(req: Request) {
   try {
-    const { model, sessionId, prompt } = await req.json();
+    const { model, sessionId, prompt, useFirecrawl } = await req.json();
 
     const assistantToolResults: AssistantToolResult[] = [];
 
@@ -120,9 +120,9 @@ You are designed to be a search-focused assistant. When in doubt, search. Your w
 - **Reliability**: Use reputable sources and note any conflicts or uncertainties
 
 Remember: You're not just an AI assistant - you're a real-time information gateway. Users come to you specifically for current, accurate, well-researched answers. Make every search count and deliver value through fresh, comprehensive information.`,
-          model: openai(model),
+          model: google(model),
           messages: [...convertedMessages, { role: "user", content: prompt }],
-          tools: tools, // Only provide tools if web search is enabled
+          tools: getSearchTools(useFirecrawl || false), // Conditional tool selection
           stopWhen: stepCountIs(2),
           onStepFinish: async (step: StreamStep) => {
             const toolResults = step?.toolResults ?? [];

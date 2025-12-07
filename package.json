@@ -10,11 +10,13 @@
     "postinstall": "prisma generate"
   },
   "dependencies": {
+    "@ai-sdk/google": "^2.0.44",
     "@ai-sdk/openai": "^2.0.38",
     "@ai-sdk/react": "^2.0.56",
     "@clerk/nextjs": "^6.33.2",
     "@clerk/themes": "^2.4.24",
     "@hookform/resolvers": "^5.2.2",
+    "@mendable/firecrawl-js": "^4.5.0",
     "@prisma/client": "^6.17.1",
     "@radix-ui/react-accordion": "^1.2.12",
     "@radix-ui/react-alert-dialog": "^1.1.15",
@@ -64,6 +66,7 @@
     "react-day-picker": "^9.11.0",
     "react-dom": "19.1.0",
     "react-hook-form": "^7.64.0",
+    "react-markdown": "^10.1.0",
     "react-resizable-panels": "^3.0.6",
     "react-syntax-highlighter": "^15.6.6",
     "recharts": "^2.15.4",
